@@ -317,11 +317,11 @@
           </div>
         </div>
 
-        <!-- Configuração Unificada de Ciclos Múltiplos (1 a 6 subciclos) -->
+        <!-- Configuração Unificada de Ciclos Múltiplos (1 a 10 subciclos) -->
         <div class="border-t border-slate-200 pt-3">
           <div class="mb-2">
             <h4 class="text-xs font-bold text-slate-700 uppercase">Sequência do Ciclo de Escala</h4>
-            <p class="text-[10px] text-slate-500">Informe até 6 subciclos no formato Trabalho(N) x Folga(F). Exemplos: <span class="font-mono text-indigo-600">6x2</span> ou <span class="font-mono text-indigo-600">4x2 4x1 5x3 1x1 3x2 2x1</span></p>
+            <p class="text-[10px] text-slate-500">Informe até 10 subciclos no formato Trabalho(N) x Folga(F). Exemplos: <span class="font-mono text-indigo-600">6x2</span> ou <span class="font-mono text-indigo-600">4x2 4x1 5x3 1x1 3x2 2x1</span></p>
           </div>
 
           <div class="space-y-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
@@ -337,30 +337,46 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-2" id="multiCycleInputs">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="multiCycleInputs">
               <div>
                 <label class="block text-[10px] text-slate-500">Ciclo 1 (Ex: 6x2)</label>
                 <input type="text" id="cycleSub1" placeholder="6x2" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
               </div>
               <div>
                 <label class="block text-[10px] text-slate-500">Ciclo 2 (Opcional)</label>
-                <input type="text" id="cycleSub2" placeholder="4x1" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
+                <input type="text" id="cycleSub2" placeholder="" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
               </div>
               <div>
                 <label class="block text-[10px] text-slate-500">Ciclo 3 (Opcional)</label>
-                <input type="text" id="cycleSub3" placeholder="5x3" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
+                <input type="text" id="cycleSub3" placeholder="" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
               </div>
               <div>
                 <label class="block text-[10px] text-slate-500">Ciclo 4 (Opcional)</label>
-                <input type="text" id="cycleSub4" placeholder="1x1" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
+                <input type="text" id="cycleSub4" placeholder="" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
               </div>
               <div>
                 <label class="block text-[10px] text-slate-500">Ciclo 5 (Opcional)</label>
-                <input type="text" id="cycleSub5" placeholder="3x2" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
+                <input type="text" id="cycleSub5" placeholder="" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
               </div>
               <div>
                 <label class="block text-[10px] text-slate-500">Ciclo 6 (Opcional)</label>
-                <input type="text" id="cycleSub6" placeholder="2x1" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
+                <input type="text" id="cycleSub6" placeholder="" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-500">Ciclo 7 (Opcional)</label>
+                <input type="text" id="cycleSub7" placeholder="" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-500">Ciclo 8 (Opcional)</label>
+                <input type="text" id="cycleSub8" placeholder="" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-500">Ciclo 9 (Opcional)</label>
+                <input type="text" id="cycleSub9" placeholder="" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-500">Ciclo 10 (Opcional)</label>
+                <input type="text" id="cycleSub10" placeholder="" oninput="calculateMultiCycleTotal()" class="w-full text-xs border border-slate-300 rounded p-1.5 text-center font-mono uppercase bg-white">
               </div>
             </div>
           </div>
@@ -1448,7 +1464,7 @@
 
     function calculateMultiCycleTotal() {
       let totalDays = 0;
-      for (let i = 1; i <= 6; i++) {
+      for (let i = 1; i <= 10; i++) {
         const val = document.getElementById(`cycleSub${i}`).value.trim().toLowerCase();
         if (val) {
           const parts = val.split('x');
@@ -1579,7 +1595,7 @@
         const startDateDefault = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-01`;
         document.getElementById('empMultiCycleStartDate').value = startDateDefault;
         document.getElementById('cycleSub1').value = "6x2";
-        for (let i = 2; i <= 6; i++) {
+        for (let i = 2; i <= 10; i++) {
           document.getElementById(`cycleSub${i}`).value = "";
         }
         document.getElementById('empModalTitle').innerText = "Cadastrar Empregado";
@@ -1605,7 +1621,7 @@
       const cycleStartDate = document.getElementById('empMultiCycleStartDate').value;
       let multiCycles = [];
 
-      for (let i = 1; i <= 6; i++) {
+      for (let i = 1; i <= 10; i++) {
         const val = document.getElementById(`cycleSub${i}`).value.trim().toUpperCase();
         if (val) multiCycles.push(val);
       }
@@ -1640,7 +1656,7 @@
       renderJornadasInputs(emp.jornadas || [{ start: "07:00", lunchStart: "11:00", lunchEnd: "13:00", end: "17:00", duration: "8h" }]);
 
       document.getElementById('empMultiCycleStartDate').value = emp.cycleStartDate || `${currentYear}-08-01`;
-      for (let i = 1; i <= 6; i++) {
+      for (let i = 1; i <= 10; i++) {
         document.getElementById(`cycleSub${i}`).value = (emp.multiCycles && emp.multiCycles[i - 1]) ? emp.multiCycles[i - 1] : '';
       }
 
