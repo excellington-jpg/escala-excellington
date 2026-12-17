@@ -1454,8 +1454,9 @@
               <div class="text-[10px] text-slate-500">${getCycleLabel(emp)} | ${emp.jornadas.length} jornada(s)</div>
             </div>
             <div class="flex items-center gap-1">
-              <button onclick="editEmployee('${emp.id}')" type="button" class="text-indigo-600 hover:text-indigo-800 p-1"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i></button>
-              <button onclick="deleteEmployee('${emp.id}')" type="button" class="text-red-600 hover:text-red-800 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              <button onclick="editEmployee('${emp.id}')" type="button" title="Editar empregado" aria-label="Editar empregado" class="text-indigo-600 hover:text-indigo-800 p-1"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i></button>
+              <button onclick="duplicateEmployee('${emp.id}')" type="button" title="Duplicar empregado" aria-label="Duplicar empregado" class="text-emerald-600 hover:text-emerald-800 p-1"><i data-lucide="copy-plus" class="w-3.5 h-3.5"></i></button>
+              <button onclick="deleteEmployee('${emp.id}')" type="button" title="Excluir empregado" aria-label="Excluir empregado" class="text-red-600 hover:text-red-800 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
             </div>
           </div>
         `;
@@ -1662,6 +1663,43 @@
 
       calculateMultiCycleTotal();
       document.getElementById('empModalTitle').innerText = "Editar Empregado";
+      document.getElementById('empModal').classList.remove('hidden');
+    }
+
+    // Duplica os parâmetros do empregado sem gravar até o usuário confirmar.
+    function duplicateEmployee(id) {
+      if (!checkAccessBeforeAction()) return;
+      const emp = employees.find(e => e.id === id);
+      if (!emp) return;
+
+      // Gera uma matrícula única para o novo cadastro.
+      const baseCode = `${emp.code}_COPIA`;
+      let newCode = baseCode;
+      let suffix = 2;
+      while (employees.some(e => String(e.code).toLowerCase() === newCode.toLowerCase())) {
+        newCode = `${baseCode}_${suffix++}`;
+      }
+
+      // ID vazio garante que salvar criará um novo empregado.
+      document.getElementById('empForm').reset();
+      document.getElementById('empId').value = "";
+      document.getElementById('empCode').value = newCode;
+      document.getElementById('empName').value = `${emp.name} (Cópia)`;
+      document.getElementById('empRole').value = emp.role || "";
+
+      // Copia as jornadas sem compartilhar objetos com o cadastro original.
+      renderJornadasInputs(JSON.parse(JSON.stringify(emp.jornadas || [])));
+
+      document.getElementById('empMultiCycleStartDate').value =
+        emp.cycleStartDate || `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-01`;
+
+      for (let i = 1; i <= 10; i++) {
+        document.getElementById(`cycleSub${i}`).value =
+          (emp.multiCycles && emp.multiCycles[i - 1]) ? emp.multiCycles[i - 1] : '';
+      }
+
+      calculateMultiCycleTotal();
+      document.getElementById('empModalTitle').innerText = "Duplicar Empregado — revise os dados";
       document.getElementById('empModal').classList.remove('hidden');
     }
 
